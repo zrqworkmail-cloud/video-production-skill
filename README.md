@@ -10,7 +10,7 @@
 
 > 请安装 https://github.com/zrqworkmail-cloud/video-production-skill 中的 skills/video-production 技能。
 
-也可将 `skills/video-production` 整个目录复制到 Codex 的用户级 Skills 目录 `$CODEX_HOME/skills/`。请保留 `references/`，并在新的会话中确认技能已被发现。
+也可将 `skills/video-production` 整个目录复制到 Codex 的用户级 Skills 目录 `$CODEX_HOME/skills/`。请保留 `references/` 和 `scripts/`，并在新的会话中确认技能已被发现。
 
 用户级安装可供不同项目调用；项目自身的指令和技术约束仍然适用。自动选择是否触发由宿主决定，也可以明确调用 `$video-production`。本仓库不会修改全局配置或自动安装其他技能。
 
@@ -30,6 +30,16 @@
 5. 审查画面、声音与上下文，再单独检查文件的编码、尺寸、时长和可播放性。
 
 简单修改直接处理相关部分。新风格、新模型或昂贵批量任务先做代表性试样；费用、上传、安装和共享算力按已有用户授权执行。图片内文字和独立文字层都可以使用，以视觉意图、准确性和后续编辑需求选择。
+
+## 离线检查一次导出
+
+已有 Python 3、FFmpeg 和 ffprobe 时可从仓库根目录运行：
+
+```sh
+python skills/video-production/scripts/check_export.py film.mp4 --size 1920x1080 --fps 24 --seconds 60 --audio-tracks 1
+```
+
+参数按实际交付要求填写，不确定时省略；返回 0 表示已做技术检查且未发现已指定条件不符，1 表示不匹配或解码失败，2 表示参数、工具或输入无法使用。只读本地文件，不检查字幕内容、听感或构图。容器时长仅作为缺少视频流时长时的替代，不保证画面与声音等长。详见 [FFmpeg](https://ffmpeg.org/ffmpeg.html) 与 [ffprobe](https://ffmpeg.org/ffprobe.html) 的命令说明。
 
 ## 文件
 
